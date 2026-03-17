@@ -1,0 +1,52 @@
+body {
+	margin: 0;
+	padding: 0;
+}
+
+section {
+	height: 50vh;
+	background-color: grey;
+}
+
+#title {
+    display: flex;
+	height: 80vh;
+	background-color: lightgrey;
+    justify-content: center;
+}
+
+.image-slider {
+	display: inline-block;
+    position: relative;
+}
+
+.image-slider, .image-slider * {
+	user-select: none;
+	pointer-events: none;
+}
+
+.image-slider-image {
+	display: block;
+	height: 100%;
+}
+
+.image-slider-image-right {
+    position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 1000;
+	clip-path: inset(0 0 0 50%);
+}
+
+.image-slider-splitter {
+    --splitter-width: 8px;
+    width: var(--splitter-width);
+	height: 100%;
+    position: absolute;
+	top: 0;
+    left: calc(50% - (var(--splitter-width) / 2));
+	z-index: 2000;
+	pointer-events: auto;
+	background-color: white;
+	cursor: col-resize;
+}
