@@ -8,21 +8,31 @@ document.addEventListener('DOMContentLoaded', () => {
 		let cursorOffsetInSplitter = 0;
 		let splitterIsDragging = false;
 
-		splitter.addEventListener('mousedown', (e) => {
+		const startAction = (clientX) => {
 			splitterIsDragging = true;
-			cursorOffsetInSplitter = e.clientX - splitter.offsetLeft;
-		});
+			cursorOffsetInSplitter = clientX - splitter.offsetLeft;
+		};
 
-		document.addEventListener('mousemove', (e) => {
+		const whileAction = (clientX) => {
 			if (!splitterIsDragging) return;
-			const newSplitterLeft = Math.max(0, Math.min(imageRight.clientWidth - splitter.clientWidth, e.clientX - cursorOffsetInSplitter));
+			const newSplitterLeft = Math.max(0, Math.min(imageRight.clientWidth - splitter.clientWidth, clientX - cursorOffsetInSplitter));
 			splitter.style.left = `${newSplitterLeft}px`;
 			imageRight.style.clipPath = `inset(0 0 0 ${newSplitterLeft + (splitter.clientWidth / 2)}px)`;
-		});
+		};
 
-		document.addEventListener('mouseup', () => {
+		const endAction = () => {
 			splitterIsDragging = false;
-		});
+		};
+		
+		// Mouse
+		splitter.addEventListener('mousedown', (e) => startAction(e.clientX));
+		document.addEventListener('mousemove', (e) => whileAction(e.clientX));
+		document.addEventListener('mouseup'  , (e) => endAction());
+
+		// Touch
+		splitter.addEventListener('touchstart', (e) => { e.preventDefault(); startAction(e.touches[0].clientX); }, { passive: false });
+		document.addEventListener('touchmove',  (e) => { e.preventDefault(); whileAction(e.touches[0].clientX); }, { passive: false });
+		document.addEventListener('touchend',   (e) => { e.preventDefault(); endAction(); });
 		
 	});
 

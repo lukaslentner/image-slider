@@ -3,17 +3,7 @@ body {
 	padding: 0;
 }
 
-section {
-	height: 50vh;
-	background-color: grey;
-}
-
-#title {
-    display: flex;
-	height: 80vh;
-	background-color: lightgrey;
-    justify-content: center;
-}
+/*--------------------------------------------------------------*/
 
 .image-slider {
 	display: inline-block;
@@ -28,6 +18,7 @@ section {
 .image-slider-image {
 	display: block;
 	height: 100%;
+	width: auto;
 }
 
 .image-slider-image-right {
@@ -39,7 +30,7 @@ section {
 }
 
 .image-slider-splitter {
-    --splitter-width: 8px;
+    --splitter-width: 4px;
     width: var(--splitter-width);
 	height: 100%;
     position: absolute;
@@ -49,4 +40,31 @@ section {
 	pointer-events: auto;
 	background-color: white;
 	cursor: col-resize;
+}
+
+/*--------------------------------------------------------------*/
+
+section {
+	height: 50vh;
+	background-color: grey;
+}
+
+#title {
+    display: flex;
+	height: inherit;
+	background-color: lightgrey;
+    justify-content: center;
+}
+
+/* Set height on image */
+#title .image-slider-image {
+	height: 100vh;
+}
+
+/* Switch to width-driven scaling depending on hardcoded image ratio */
+@media (max-aspect-ratio: 16/9) {
+	#title .image-slider-image {
+		height: auto;
+		width: 100%;
+	}
 }
